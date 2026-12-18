@@ -1,0 +1,787 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=32mm,right=32mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,multirow,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Three weak rows in triple covers},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.29}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-three-weak-rows}{\texttt{github.com/Javilop/erdos-719-three-weak-rows}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\tta}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Three weak rows in triple covers\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+In a maximum packing of four-sets with no repeated triple,
+call a row weak if it has at most one private replacement.
+We prove the factor three for triple covers whenever some
+maximum packing has at most three weak rows. The number of
+points and the size of the packing are unrestricted. For the
+new case, a minimal obstruction would have at most 21 rows.
+We use the earlier finite bound only after this reduction.
+
+\sect{1}{The result}
+Let $\F$ be any finite family of distinct four-sets. Two
+members \emph{touch} if they share a triple, called a face.
+This includes equality. Otherwise they \emph{avoid} each other.
+Let $\tau$ be the minimum number of faces covering all members
+by inclusion.
+
+Let $M$ be a maximum packing of pairwise avoiding members,
+called rows, and put $m=\nu=|M|$. Owners of a member are
+the rows it touches. A member outside $M$ with just one owner
+is \emph{private} to that row. A row is \emph{weak} if it has
+at most one private member, and \emph{rich} otherwise. Write
+$p$ for the number of weak rows.
+
+\heading{Theorem 1}
+For every such packing,
+\[
+                     \tau\le 3m+\max\{0,p-3\}.
+\]
+In particular $\tau\le3\nu$ when $p\le3$. This is a sufficient
+condition for the factor in the four-set case of Aharoni and
+Zerbib~\cite[Conjecture 1.10]{az}. Section~19 applies it to
+Erdős Problem 719.
+
+\newsec{2}{Two budgets for a minimal obstruction}
+Deleting all members touching any specified rows leaves
+the other rows as a maximum packing. Indeed a larger packing
+would extend by the deleted rows. The private lists of the
+other rows are unchanged. Each deleted row can be handled
+by its four faces. Thus it suffices to prove the case $p\le3$.
+
+The case $p\le2$ was proved in~\cite{rig}. Suppose there is
+a counterexample with $p\le3$, and take one with $m$ minimum.
+Thus $p=3$. Write $W$ for the three weak rows, $R=M\ol W$,
+$q=m-3$, and $\HH$ for the members avoiding $W$. Two facts
+will drive the proof.
+\begin{align}
+ 3q-\tau(\HH)&\le2,\label{saving}\\
+ \tau(\F_U)&\ge3q+2\qquad (U\in W),\label{single}
+\end{align}
+where $\F_U$ consists of the members avoiding $W\ol\{U\}$.
+Indeed otherwise one can spend four on each of the three
+or two deleted rows, respectively, and finish within $3m$.
+A saving is measured from the price of three faces per rich
+row. Three savings in $\HH$ are therefore impossible.
+
+\heading{Proof plan}
+Sections~3--6 give the local rules. Sections~7--10 use both
+budgets to exclude rich rows whose private members all
+replace the same point. Sections~11--14 bound the number
+of incomplete supports. Sections~15--18 count the full ones.
+The resulting bound $m\le21$ contradicts the small packing
+theorem~\cite[Sections 8--9]{finite}.
+
+The proof uses the private replacement framework
+of~\cite{exch,multi,one,rig}. Its new ingredients include
+a restriction on simultaneous transfers, a five-for-four
+exchange and a deletion using the three weak rows together.
+
+\newsec{3}{The rich rows in $\HH$}
+Work with the packing $R$ in $\HH$. Write $S+x$ for adjoining
+a point and $S-x$ for deleting one. A string of distinct letters
+can denote a set. At a row $V$ mark $a\in V$ if there is a
+private member $V-a+h$. The private members at one row
+touch pairwise, since otherwise two could replace the row.
+
+\heading{Books}
+If there is just one mark, the row is a \emph{book}
+$B+d$, with a triple $B$ as base and at least two private
+members $B+e$ with distinct tips $e$.
+
+\heading{Tops}
+Otherwise all private members have the same tip $h_V$.
+Indeed two with different deletions must add the same point
+to touch. Every other private member can be compared with
+one of those two. The support $J_V=V+h_V$ gives a top, the
+family of all five four-subsets of $J_V$. We say the row has
+two, three or four marks. Write $A_V$ for its set of marks.
+Only four-mark rows are called full. At a two-mark row put
+$K_V=V\ol A_V$.
+
+Any two distinct triples of a support cover at least three
+of the five members of its top, leaving at most two, which
+one more face covers. We can therefore prescribe any two
+triples in the cost of three for the top.
+
+\heading{Three marks}
+The fifth member besides the row and its three private
+members cannot be in $\HH$. Its faces occur in those four
+members, hence it cannot have a second owner. It would
+give a fourth mark. Thus two faces suffice by pairing the
+four members. Any one marked face $V-a$, $a\in A_V$, can
+be retained in this purchase.
+
+\newsec{4}{Choices and fresh tips}
+For $T\in\HH\ol R$ write its owners as $V_i=T-a_i+x_i$.
+The $a_i$ are distinct points of $T$, and the $x_i$ are
+distinct outside points. An option is a private member
+avoiding $T$. Pairwise avoiding options at all owners would
+replace them together with $T$ and increase the packing.
+
+We use the choice lemma~\cite[Lemma 3]{one}. On any subset
+of the owners one can select pairwise avoiding options if each
+has at least two, with at most one exception having one.
+An option avoiding every other owner's options can first be
+set aside with its owner. One can restrict the option lists by
+deleting unused private members first. The packing stays
+maximum and the retained lists are unchanged.
+
+Suppose $T$ lies outside all tops. At a row with a top,
+at most one private member fails to be an option. It is
+$T-a_i+h_{V_i}$ if $x_i$ is marked. In this case $h_{V_i}$
+is \emph{fresh}, meaning different from every $x_j$, or the
+failed private member would touch another owner. In
+particular, a top row with only one option has two marks
+and a fresh tip. Buying its marked face $V_i-x_i$ covers $T$.
+
+\heading{Separation}
+Every option has the form
+\[
+           (T\ol\{a_i,b\})\cup\{x_i,h\},\qquad h\notin T .
+\]
+When $h$ is fresh it cannot touch an option of a different tip.
+The outside pairs cannot coincide. For a contact they must
+share one outside point, necessarily $x_i$, and retain the same
+two points of $T$. The other option would then touch $V_i$.
+Among options of the same fresh tip the only conflict is
+choosing the same omitted pair $\{a_i,b\}$.
+
+Consequently, without books, if $T$ exists outside the tops,
+at least two two-mark owners with the same tip have lost
+an option. Otherwise solve each fresh group and the
+remaining owners separately by the choice lemma.
+
+\newsec{5}{A fresh group with a common target}
+Here are two useful refinements for a group of top owners
+with the same fresh tip $h$. Suppose all are two- or four-mark
+rows.
+
+\heading{First rule}
+If the two-mark owners have distinct mark pairs inside a
+fixed triple, the choices in this group are compatible.
+
+\heading{Second rule}
+If there are at most two two-mark owners, compatibility
+can fail only with two, and then their unmarked pairs coincide.
+
+\heading{Proof}
+Identify each owner with $a_i$. Its available choices give
+arrows $a_i\to b$ for the omitted pairs of Section~4. Points
+of $T$ without an owner in the group are exits. We must
+select one outgoing arrow per owner without a reciprocal
+pair. This is possible if each terminal strongly connected
+component without an exit has a directed cycle of length at
+least three. Choose such cycles and direct the remaining
+vertices along shortest paths to a chosen cycle or exit.
+
+A terminal component without such a cycle or exit is a tree
+with both directions on every edge. Indeed each internal
+arrow lies on a simple directed cycle. There are no loops.
+A four-mark owner has three arrows. Its presence in this
+tree forces four vertices and six arrows, hence three
+two-mark owners with one option each. This cannot occur
+in either rule. In the first rule every mark of three such
+owners lies in another one of their mark pairs, hence in
+$T$, precluding a loss.
+
+A tree on just two two-mark owners requires a loss at
+both, and each remaining mark must be the other owner's
+omitted point. Thus their unmarked pairs are identical,
+the two retained points of $T$. The mark pairs in this
+situation are disjoint, excluding it in the first rule.
+Three two-mark owners in that rule have no loss, so cannot
+form a tree either.\hfill$\square$
+
+\newsec{6}{Requests and transfers}
+At a two-mark row $V=abxy$ put $A_V=ab$, $K_V=xy$,
+$h=h_V$. Besides the row and its two private members
+the possible extras in the top are $abhx,abhy$. If either
+is present it has another owner $Z$. That owner contains
+$abh$, since every other face lies in $V$ or a private
+member. It is unique by packing, and works for both extras.
+Write $V\to Z$ and call $abh$ the request. If no extra is
+present $V$ has no arrow. For a target with a top,
+$h_Z\ne h$ because $h\in Z$.
+
+\heading{Payment rules}
+A sender has its extras covered through its request, if any.
+It pays two faces for itself and its private members. Without
+incoming requests it can take its two marked faces. With one
+incoming face of the row it can take that face and $xyh$.
+Two incoming faces are also possible if they are precisely
+the two marked faces. A row with a top paying three can
+include any two prescribed faces, counting repetitions once.
+
+Call a two-mark row exposed if either marked face was
+left unpaid. With no books these payments cover $\HH$ if
+all rows and all members of their tops in $\HH$ are covered
+and exposed rows have distinct tips. Indeed Section~4 applied
+to an uncovered $T$ would require simultaneous losses at
+two exposed rows with the same tip.
+
+\heading{Transfer rule}
+Thus in the absence of books, any selection of senders saves
+one per sender provided each receives at most one distinct
+request, every other row receives at most two, and the
+two-mark receivers have distinct tips~\cite[Lemma 3]{rig}.
+A marked face can be retained when a nonsender meets a
+single request. A receiver can even be paid at four by
+buying all four faces of its row, covering the whole top.
+
+\newsec{7}{The cost of a book}
+Buy the base $B$ of a book $V=B+d$. A missed contact
+$T=V-b+x$, $b\in B$, loses at most the option $B+x$.
+With three or more tips there are still two options.
+
+\heading{Two tips $e,f$}
+Suppose $x=e$. If $B+f$ can conflict with another owner's
+option, then writing $B=bcg$ in suitable order, this other
+owner and option must be
+\[
+                          dgef,\qquad gefb .
+\]
+Indeed the other owner avoids $V$ and $B+e$, so it
+omits neither $d$ nor $e$ from $T$. It is $dget$ for some
+$t$ outside $V+e$. To meet $B+f$ in two points it must
+have $t=f$. Its option has to retain $g,f$ and add $b$
+or $c$. Adding $c$ leaves a contact with $T$ or $V$, and
+keeping $d$ while adding $b$ gives a contact with $V$.
+Interchange $e,f$ for the other loss.
+
+There is just one possible partner since it must contain
+$def$. Thus only the two directions $b,c$ can be dangerous.
+With at most one dangerous direction buy its face as well,
+if needed, for a total of at most two. A lone option is
+then isolated. With both directions dangerous buy both corresponding
+faces as well as the base for a safe price of three. The partner
+has both $gefb,gefc$ private and is itself a book.
+
+\heading{Consequences of \eqref{saving}}
+In the presence of two or more books, a book costing at
+most two by the safe rule would save three together with
+a second book at one. Use the choice lemma, taking safe
+payments at the remaining books and retaining both marks
+at every two-mark row. Thus all books in this case come
+in mutual pairs, with exactly two tips each.
+
+\newsec{8}{One book or a mutual pair}
+For a mutual pair $X=dgbc,Y=dgef$ the bases are $gbc,gef$.
+All dangerous contacts are
+\[
+                   dgij,\qquad i\in bc,\quad j\in ef .
+\]
+Both bases together with $dgb,dgc$ or with $dge,dgf$
+cover them all. This saves two per pair, so at most one
+pair exists. With either one book at one or a pair at four,
+a three-mark row would give a third saving. There are
+therefore no three-mark rows in the presence of books.
+
+\heading{Interaction with fresh groups}
+For these book payments at most one book can own a missed
+$T$ outside the tops. In the paired case every contact with
+both has been covered. Let the book be $B+d$ and use the
+notation of Section~7. Its options all omit $x,d$ from $T$.
+To conflict with an option in a group of top owners with a
+fresh tip, the book option must add that same tip and the
+other owner must omit $d$ from $T$. There is at most one
+such owner, so at most one book option needs excluding.
+If $B+x$ is private, there is no such owner since it would
+touch $B+x$. Thus at least one book option remains.
+
+We can consequently solve all the fresh groups containing
+a loss at a two-mark row separately, whenever their choices
+are compatible. For the other owners use Section~4 with
+the book as the possible single exception.
+
+\heading{One book}
+Every two-mark row must send to the book. Otherwise
+discount just that row and meet its request, if any, at a
+top. Only one two-mark receiver may be exposed. This saves
+three, impossible. No request can be the base or repeat
+another. In the latter case buy the common request in
+addition to the base and discount both senders.
+
+\newsec{9}{Bringing back a weak row}
+For $U\in W$ consider $\F_U$ from Section~2. Buy three
+faces of $U$, omitting $U-a$ so that its private member,
+if any, stays covered. Only one point $a$ can be forbidden.
+Every contact left at $U$ is $U-a+w$ with another owner
+$V\in R$. Such a $V$ meets $U$ in a pair $D$, and
+$a\notin D$. The face to be bought at $V$ is $D+w$. There
+are at most two such demands at any $V$, since $w\in V\ol U$.
+If there is more than one owner besides $U$ we can use
+any of them. To protect a particular row from demands,
+choose $a$ in its pair $D$ if it has one.
+
+\heading{Excluding one book}
+By Section~8 the two-mark rows with a given tip request
+distinct faces at the book. Their mark pairs are therefore
+distinct subsets of a triple. Rule one of Section~5 and
+Section~8 allow all of them to be exposed. Protect the book,
+pay its base only and meet all demands at the tops for
+three apiece. The resulting cost $3q+1$ contradicts
+\eqref{single}.
+
+\heading{A mutual pair}
+Continue with $X,Y$ from Section~8. Every two-mark row must
+request $dbc$ at $X$ or $def$ at $Y$. Indeed any other
+request could be met along with the two savings on the
+books, by choosing the side on which to buy the two extra
+book faces or by prescribing a face at a top. A repetition
+can again be paid for separately while discounting both
+senders. Thus at most two two-mark rows exist.
+
+By rule two of Section~5 we can expose both except possibly
+when they have the same tip $d$ and the same unmarked
+pair $K$. They are then $Kbc,Kef$. In this case keep the two
+marked faces paid at one of them, together with the face of
+its request. This meets all demands on it if its pair with
+$U$ is $K$.
+
+\newsec{10}{Finishing the mutual pair}
+If $U$ meets only one book in two points, protect that book.
+If it meets both in two points, then either $d,g\in U$ or
+\[
+           U=dijz,\quad i\in bc,\quad j\in ef,\quad z\notin X\cup Y .
+\]
+Indeed without $d$ it would touch a private member of a
+book. In the first case omit $d$ or $g$, and in the second
+omit $d$, whenever permitted.
+
+The exceptional pair $Kbc,Kef$ does not obstruct these
+choices. For both to need a demand other than one through
+$K$, $U$ has to include $i,j$ as above. It cannot then
+contain $g$, a second point of $bc$ or a second of $ef$,
+by privacy at the books. If $d\in U$, no point of $K$ can
+occur, by privacy at $Kbc,Kef$, so neither has any demand.
+Without $d$ neither book gets a demand and we can simply
+protect one of $Kbc,Kef$.
+
+Thus \eqref{single} forces $U=dijz$ with a private member
+$P=ijzw$. Omit $j$, protecting $Y$, and buy the bases
+and $dgb,dgc$. Only $T_X=dbcz$ can still fail at $X$.
+It has to occur, with owners exactly $U,X$, since any
+additional top owner can meet the demand instead. The
+exceptional pair, if present, has no demand here. Similarly
+omitting $i$ forces $T_Y=defz$ with owners exactly $U,Y$.
+
+But $P$ avoids at least one of $T_X,T_Y$, as $w$ cannot
+be both the other point of $bc$ and the other point of $ef$.
+Say it avoids $T_X$. Replace $U,X$ by $P,T_X,gbcj'$, where
+$j'$ is the other point of $ef$. The last is private to $X$
+and meets $P$ only in $i$ and possibly $w$, and $T_X$ just
+in $bc$. This increases the packing. There are no books.
+
+\newsec{11}{The request graph without books}
+Write $s$ for the number of two-mark rows and $t$ for the
+number of three-mark rows. We prove that $s+t\le4$.
+Use the arrows of Section~6 with their unique targets, when
+present. A three-mark or full row has no outgoing arrow.
+
+\heading{Two steps}
+If $X\to Y\to Z$ and $Z$ is a two-mark row with
+$h_X=h_Z$, then $Y$ contains $h_Z$. Its pair with $Z$
+must equal $A_Z$, or $Y$ would touch a private member of
+$Z$. Hence if $Z$ has an arrow it points back to $Y$,
+which already contains the required face $A_Z+h_Z$.
+
+There is no directed cycle of length at least three. Otherwise
+select three consecutive senders on it. The three receivers
+are distinct and receive once each. Their tips cannot all
+differ, by the transfer rule and \eqref{saving}. Consecutive
+tips differ, so the first and third tips agree, forcing a
+two-cycle by the preceding observation.
+
+\heading{Fix a two-cycle $V\leftrightarrow Z$}
+Their common pair is $A_V=A_Z$ and their tips belong to
+each other's unmarked pair. There is no three-mark row,
+since its saving can accompany these two transfers.
+
+Every other two-mark row has to send. Otherwise discount it
+along with the cycle. Further, if it sends outside the cycle,
+its receiver $Y$ must be a two-mark row with tip equal to
+one of the two cycle tips, say $h_V$. Otherwise the same
+three transfers fit. We have
+\[
+                            K_Y\subseteq V .
+\]
+Indeed $Y$ receives only once in this plan and can keep
+either marked face. If $Y$ meets $V$ in fewer than two
+points the two cannot own a common $T$. If they share a
+pair containing a mark of $Y$, leave only that mark possibly
+unpaid. It cannot be lost in any $T$ touching both, so Section~4
+ensures the saving after all.
+
+\newsec{12}{The shape of the cycles}
+With just one cycle, every other two-mark row points
+directly to the cycle. Indeed a receiver $Y$ outside the
+cycle as in Section~11 has marks disjoint from $V$, since
+$K_Y\subseteq V$. At most one mark belongs to $Z$ since
+$Z\ol V$ includes the tip $h_Y$. The successor of $Y$
+contains both marks and is therefore outside the cycle too.
+Iteration would yield a second cycle.
+
+There cannot be incoming leaves on both sides. Select one
+on each side and one cycle sender, giving one and two
+incoming requests at the two receivers. Two leaves cannot
+repeat a request, since we could select them and their
+common target. A leaf repeating the request from the
+cycle would fit with both cycle senders. Thus at most three
+leaves point to one side. If three, two request marked faces,
+since the cycle partner requests an unmarked one. Select
+these two and the common target, which can retain both
+marked faces for two by Section~6. This again saves three.
+Thus $s\le4$ in the one-cycle case.
+
+\heading{Suppose there are two or more cycles}
+Apply Section~11 to each of two cycles relative to the
+other. Their two tips agree as an unordered pair. Denote
+them by $h,g$, labeling the corresponding rows $V_i,Z_i$,
+respectively. The inclusions of Section~11 in both directions
+give common unmarked pairs $K,L$, respectively. Indeed
+$K_{V_i}\subseteq V_j$ and $K_{V_j}\subseteq V_i$ force
+both to equal $V_i\cap V_j$. Thus
+\[
+      V_i=K\cup A_i,\qquad Z_i=L\cup A_i,\qquad
+      g\in K,\quad h\in L ,
+\]
+where $K,L,A_1,A_2,\ldots$ are pairwise disjoint pairs.
+No other sender $B$ can point into a cycle, say to $V_1$.
+Choose $B,Z_1,V_2$, with receivers $V_1,Z_2$ of distinct tips.
+Hence every two-mark row belongs to a cycle.
+
+\newsec{13}{Five members in place of four}
+Keep two cycles as in Section~12. Fix $p_0\in A_2$.
+Select $V_1,Z_1,Z_2$ as senders. The receivers are
+$Z_1,V_1,V_2$, each with one request. At $V_2$ retain
+the marked face corresponding to $p_0$, together with
+its incoming request, within the price of three.
+
+By \eqref{saving} some member must escape, hence lie
+outside all tops. By Section~4 there must be losses at
+$V_1,V_2$, the only exposed pair with equal tips. The escaped
+member therefore has the form
+\[
+                        T=K\cup\{x,p_0\},\qquad x\in A_1 .
+\]
+Indeed the two owners have to retain their common pair
+$K$ and $p_0$ cannot be deleted. At least one such $T$
+exists with no further owner. Otherwise, each of the at
+most two candidates present has a further owner, necessarily
+full by the disjoint pairs of Section~12. Prescribe its
+contact there. At most two prescriptions in total suffice,
+and the same exposure argument precludes every escape.
+
+Let $p_1$ be the other point of $A_2$. Interchanging sides
+gives $S=L\cup\{y,p_1\}$ with only owners $Z_1,Z_2$, where
+$y\in A_1$. Since $V_1\to Z_1$, some extra
+$E=A_1\cup\{h,u\}$ with $u\in K$ occurs, with just those
+two owners by Section~6.
+Now take
+\[
+        T,\quad S,\quad K\cup\{h,p_1\},\quad
+        L\cup\{g,p_0\},\quad E .
+\]
+The middle two new members are private to $V_2,Z_2$.
+All five avoid each other by the displayed disjoint pairs,
+and all avoid the other packed rows. This increases the
+packing, excluding multiple cycles.
+
+\newsec{14}{Counting the incomplete supports}
+Suppose the arrow graph is acyclic. There cannot be a
+path $X\to Y\to Z$ of three two-mark rows. Otherwise
+discount these three. A problem is possible only if $Z$
+sends to a two-mark row $D$ with $h_D=h_Y$. By Section~11,
+$D$ then has no arrow or would create a cycle. Select
+$Y,Z,D$ instead.
+
+Call a two-mark row terminal if it has no arrow to a
+two-mark row. All other two-mark rows are leaves pointing
+to terminal rows. Two terminals and a leaf would give three
+savings, as there would be at most one two-mark receiver.
+Four terminals would allow three transfers unless every
+three request three different faces at the same target.
+In that case take four transfers and pay four at that target.
+Likewise four leaves with a single target are impossible.
+
+Thus $s\le4$. Combining the cases, when $s=4$ either
+three leaves point to one terminal or two leaves enter one
+side of a cycle. In both cases some tip occurs just once
+among the four.
+
+\heading{Including the three-mark rows}
+By Section~3, $t\le2$. If $t=2$, every two-mark row must
+request the unique unmarked face of one of these two rows.
+Otherwise we can keep both two-face purchases when making
+that transfer. This also works for a two-mark receiver
+since at most one such receiver is exposed. A repeated
+request allows two transfers at the expense of just one of
+the two savings. Thus $s\le2$ here.
+
+If $t=1$ the cycle case is excluded. In the case $s=4$
+two leaves could transfer to their terminal, paying three
+there and taking the saving at the three-mark row. Thus
+in every case
+\[
+                             s+t\le4 .
+\]
+
+\newsec{15}{A full support cannot stand alone}
+A full support $J$ must have an exterior contact in $\HH$,
+meaning a member outside its top meeting $J$ in a triple.
+Suppose it has none.
+
+Every weak row $U$ meets $J$ in at most two points, since
+each member of the top is a row or a private member.
+Consider the distinct pairs obtained from the intersections
+of size two with $J$. There are at most three. Some
+$v\in J$ leaves at most one of these pairs inside $V'=J-v$.
+Indeed with three distinct pairs on five points two must
+meet, and with one or two pairs one can delete an endpoint.
+
+Use $V'$ as packed row instead of the original row on $J$.
+This is a maximum packing since $V'$ avoids the other rows.
+Any exterior contact of $V'$ in $\F$ touches a weak row
+$U$, by the assumption on $\HH$. Its contact face in $V'$
+contains the pair $V'\cap U$. There is at most one such
+pair and only two faces of $V'$ containing it. Prescribe
+these at $J$ for a cost of three including the full top.
+
+Delete the neighborhood of $V'$. The remaining family
+has a maximum packing with $m-1$ rows, and all other rich
+rows keep at least their old private members. Indeed those
+members belong to $\HH$, lie outside this top and do not
+touch $V'$. Thus at most three rows are weak. Minimality
+finishes the cover within $3m$, a contradiction.
+
+\heading{Three sources of exterior contacts}
+They can come from another full top, from a top with
+two or three marks, or from a member of $\HH$ outside
+every top. We count the full supports by these sources,
+allowing overcounts. In what follows a support is adjacent
+to another if they share a triple.
+
+\newsec{16}{Contacts through tops}
+Let $G$ be the adjacency graph on the full supports only.
+Any shared triple on an edge contains both row tips, since
+a full support meets any other row in at most two points.
+Each edge in a disjoint union of paths saves one face.
+Choose one common face per edge and prescribe it at both
+ends. Traversing the paths, each row after the first has a
+payment already made. At every two-mark row retain both
+marked faces, so Section~4 applies.
+
+Thus $G$ has no such forest with three edges. At most
+seven vertices are nonisolated. Indeed two nontrivial
+components would have to be single edges. A single
+nontrivial component with no three-edge path is a star or
+a triangle, as is seen by taking a longest path. In a star
+with at least two leaves the common faces are distinct
+and contain the center tip, giving at most six leaves.
+
+\heading{Exceptional supports}
+Call the $s+t$ two- and three-mark rows exceptional.
+If each exceptional support meets at most one isolated
+vertex of $G$ in a triple, they account for at most four
+such vertices. Otherwise let $X$ meet two. Prescribe
+the two contact triples at the two isolated full supports.
+They are distinct, so $X$ covers its top for one further
+face. No edge in $G$ can coexist with this saving of two,
+since its two endpoints are different from the isolated
+supports.
+
+If $X$ has two marks, no other two-mark row can have
+its tip. Such a row could transfer, saving three in total. Its receiver,
+if present, necessarily has a different tip from $X$.
+An isolated full receiver still has room for a second
+prescription. No other exceptional row can then meet
+an isolated full support in a triple, since one more
+prescription there covers its top for two further faces.
+At worst two two-mark rows with different tips are exposed.
+Thus at most six isolated full supports arise here, since
+each common triple must contain $h_X$.
+
+\newsec{17}{Counting contacts outside every top}
+Write $\mathcal D$ for the members of $\HH$ outside
+every top. By Section~4 any $T\in\mathcal D$ has two
+two-mark owners with equal tip, each losing an option.
+At most one tip is repeated among two-mark rows.
+Otherwise $s=4$ and the split into two pairs contradicts
+the single occurrence established in Section~14.
+
+If just two rows have this tip, they give at most four
+possible $T$. Two owners share a pair, and $T$ must add
+one of the two remaining points from each.
+
+\heading{Three rows of one tip}
+If three have this tip, they must request distinct faces
+at a single target. Indeed no one of the three can send to
+another, and at most one other two-mark receiver exists.
+Unless all three request distinct faces at a single target
+the transfer rule gives three savings.
+
+The mark pairs of the three are therefore distinct pairs
+inside the same triple. Two of them share a mark. For any
+two of these owners to lose an option at $T$, each must
+lose its other mark, since the common mark lies in $T$.
+Their two retained faces then determine $T$, giving at most
+one possibility per pair. Four rows of one tip are excluded
+by Section~14. In all cases $|\mathcal D|\le4$.
+
+\heading{Two full supports per exterior member}
+Two faces of $T$ belong to its two indicated owners, so
+neither can be in any full support. Each of the remaining
+two can occur in at most one isolated vertex of $G$.
+This bounds the number of isolated vertices contributed by
+$\mathcal D$ by $2|\mathcal D|$. This count includes contacts
+with a private member of a full row, even when the row
+itself avoids $T$.
+
+\newsec{18}{The last count}
+When $G$ has no edge, Sections~15--17 give at most
+$6+8$ full supports. Adding the exceptional and weak rows
+gives $m\le6+8+4+3=21$.
+
+Suppose $G$ has an edge. Then at most four isolated full
+supports arise through exceptional supports by Section~16.
+If $s\ge2$ every two-mark row must request a different
+face at the same full row, an endpoint of every edge.
+Indeed if two two-mark rows are joined by an arrow,
+use both as senders. The receivers, when both exist, have
+different tips, and any full receiver gets at most one
+request. The edge still saves one by Section~16, impossible.
+With no arrow between two-mark rows we can use any two.
+Only two different requests at the same full endpoint
+can prevent prescribing the common face as well.
+
+For $s\le2$ it follows that $|\mathcal D|\le1$. In the
+only case requiring discussion, two two-mark rows with
+equal tip request different faces of one row. The shared
+mark argument of Section~17 applies. Thus
+\[
+                        m\le 7+4+2+4+3=20 .
+\]
+
+Four different requests at one full row would save three
+by paying four there. It remains to treat $s=3$. The
+common full target is the center of a star. The three
+requested faces of its row cover four of the five members
+of its top. Write the fifth as $J-v$. Every shared triple
+with a leaf must contain $v$, or we could buy that triple
+at the leaf and the three requests at the center, saving
+three. The shared triples contain the center tip as well,
+distinct from $v$, so there are at most three leaves.
+Now $|\mathcal D|\le3$ by Section~17, and
+\[
+                         m\le4+4+6+4+3=21 .
+\]
+This contradicts~\cite[Sections 8--9]{finite} and proves
+Theorem~1.\hfill$\square$
+
+\newsec{19}{Application and checks}
+For a triple system $G$ on $n$ points with $a$ edges take
+$\F$ to be its tetrahedra, identified with their four-point
+supports. The rows of a packing correspond to edge-disjoint
+tetrahedra. Deleting a face cover gives a tetrahedron-free
+triple system, so $a-\tau\le\ex_3(n,K_4^{(3)})$.
+If some maximum packing has at most three weak rows, Theorem~1
+therefore gives
+\[
+                    a-3m\le\ex_3(n,K_4^{(3)}) .
+\]
+Taking the $m$ tetrahedra and all remaining edges as single
+pieces proves the Erdős--Sauer bound~\cite{er,bloom} in this
+class. The theorem concerns the factor three in the four-set
+case of~\cite[Conjecture 1.10]{az}. The hypotheses for that
+factor restrict the inputs.
+
+\heading{Verification}
+The argument above is written. Its finite input is the
+earlier twenty-one theorem~\cite{finite}, including its
+computer-assisted checks. Section~4 uses the selection
+lemma of~\cite{one}, also proved there in Lean.
+The article, source and checks for this paper are at
+\begin{center}
+\repo
+\end{center}
+Run \texttt{python3 -B checks/verify.py} from the root.
+The checks test individual steps, including the fresh-tip
+options, $3\,385$ book configurations with a choice of
+forbidden point or none, the 64 labeled increases in
+Section~13, and the 176 patterns of at most three pairs
+in Section~15. They include ten negative controls.
+They do not constitute a formal verification of Theorem~1.
+
+\heading{Authorship}
+Javi Lopez directed the investigation with extensive assistance
+from OpenAI Codex for the arguments, literature searches, code,
+tests, writing and revision. The author takes responsibility
+for the result.
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{exch} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erdős--Sauer problem}, 12 December 2026.
+\bibitem{multi} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erdős--Sauer bound at multiplicity three and up to order $r\log r$}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{one} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-single-replacements/blob/b705824bd5c0db395b4b46728a6eb608235197f3/paper.pdf}{Single private replacements for four-sets}.
+18 December 2026. \href{https://github.com/Javilop/erdos-719-single-replacements/tree/b705824bd5c0db395b4b46728a6eb608235197f3}{Source and formal selection lemma}.
+\bibitem{rig} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-rigidity/blob/a08b8176c17f60a4978d1a7f1ff8f3de2bec83d9/paper.pdf}{Rigidity and two weak rows in triple covers}.
+18 December 2026.
+\bibitem{finite} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-twenty-one/blob/d1c9acaa57a057d07856ca05bff1587b2617641f/paper.pdf}{Ten triples after deletion and twenty-one four-sets}.
+18 December 2026.
+\href{https://github.com/Javilop/erdos-719-twenty-one/tree/d1c9acaa57a057d07856ca05bff1587b2617641f}{Source, finite checks and Lean statements}.
+\href{https://github.com/Javilop/erdos-719-twenty-one/actions/runs/50283238017}{Public check of the certificates}.
+\end{thebibliography}
+\endgroup
+\end{document}
