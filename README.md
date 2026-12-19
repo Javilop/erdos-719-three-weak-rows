@@ -1,6 +1,6 @@
 # Three weak rows in triple covers
 
-[Article](paper.pdf) · [LaTeX](paper.tex) · [Local checks](checks/README.md) · [GitHub Actions](https://github.com/Javilop/erdos-719-three-weak-rows/actions/workflows/verify.yml)
+[Article](paper.pdf) · [LaTeX](paper.tex) · [Lean proof](LEAN.md) · [Local checks](checks/README.md) · [GitHub Actions](https://github.com/Javilop/erdos-719-three-weak-rows/actions/workflows/verify.yml)
 
 For a finite family of four-element sets, take a maximum packing $M$ with no repeated triple. Write $m=|M|$. A member outside $M$ is private to a packed row if that row is the only one with which it shares a triple. Let $p$ count the rows with at most one private member each. The minimum size of a triple cover satisfies
 
@@ -17,7 +17,9 @@ Thus three times the packing size suffices when some maximum packing has at most
 
 ## Verification
 
-The new proof is written. [The selection lemma in Lean](https://github.com/Javilop/erdos-719-single-replacements/blob/b705824bd5c0db395b4b46728a6eb608235197f3/formal/OneSelection.lean) and [the finite proof for 21](https://github.com/Javilop/erdos-719-twenty-one/tree/d1c9acaa57a057d07856ca05bff1587b2617641f) are separate dependencies. The latter uses computer-assisted checks, including [a certificate replay](https://github.com/Javilop/erdos-719-twenty-one/actions/runs/50283238017). This repository tests local steps by direct set operations. Its workflow does not formally prove Theorem 1 or rerun those dependencies.
+The [formal proof](formal/DobTheorem.lean) gives Theorem 1 and the [application in rank three](formal/DobPaper.lean) by a different route. When $p$ is positive, it sharpens the cover bound to $3m+p-3$. For $p$ at most two it also characterizes equality at $3m$. The Lean proof uses no finite packing cutoff or SAT certificate.
+
+The [Lean guide](LEAN.md) describes the proof, the precise restriction of the official statement and the commands to check the build, axioms, twelve negative controls and fresh kernel replay. The article follows its original argument via the size-21 result cited above. Its local Python tests can be run separately.
 
 ```sh
 python3 -B checks/verify.py
@@ -27,4 +29,4 @@ All files other than the manifest are recorded in [SHA256SUMS](SHA256SUMS).
 
 ## Credits and licensing
 
-Javi Lopez directed the investigation with extensive assistance from OpenAI Codex for mathematics, searches, programming, tests and preparation and revision of the text. See [sources](THIRD-PARTY-NOTICES.md), [citation](CITATION.cff), [MIT for code](LICENSE) and [CC BY 4.0 for text and data](LICENSE-DATA).
+Javi Lopez directed the investigation with extensive assistance from OpenAI Codex (GPT-6) for mathematics, searches, programming, Lean formalization, tests and preparation and revision of the text. See [sources](THIRD-PARTY-NOTICES.md), [citation](CITATION.cff), [MIT for code](LICENSE) and [CC BY 4.0 for text and data](LICENSE-DATA).

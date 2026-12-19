@@ -1,0 +1,77 @@
+import DobBridge
+
+set_option autoImplicit false
+open Finset Sauer Sauer.Rigidity
+open Sauer.Exchanges Sauer.Exchanges.Triples
+variable {α : Type*} [DecidableEq α]
+variable {F M J K C D G L N R X Y Z : Family α}
+variable {U V W H S A B T P Q E I O D' Z' A' B' V' W' L' Y' : Finset α}
+variable {a b d e f h i j x y z u v t w p q r s c o g a' b' d' y' : α}
+variable {l k n : ℕ} {tip : Finset α → α}
+
+/- C1 four for three -/
+example (p : Rect R G tip V W E A B h) (g : Residue M F U R G) :
+    Saves M F 2 :=
+  p.done g
+
+/- C2 shared-tip inhibition -/
+example (p : Scarce R G tip) :
+    Orderly R G tip :=
+  p.orderly
+
+/- C3 tops -/
+example (p : Residue M F U R G) (q : Tops R G tip) :
+    Saves M F 2 :=
+  p.top_double q
+
+/- C4 paired book supports -/
+example (p : Couple R G tip V W d g b c e f) :
+    AllTops (remains R {V,W}) (backroom G {V,W}) tip :=
+  p.all
+
+/- C5 omitted mark -/
+example (p : Shortfall M F U R G tip V W d g b c e f) (i : a ∈ U) (l : a ∈ V) (r : a ∈ W) :
+    a ∈ marks M F U :=
+  p.fixed i l r
+
+/- C6 singleton saving -/
+example (p : Data M F) (e : poor M F = {U}) :
+    Saves M F 2 :=
+  p.singleton_double e
+
+/- C7 strict cost -/
+example (u : ∀ T ∈ F, T.card = 4) (m : Largest F M) (b : (weakRows F M).Nonempty) :
+    ∃ C : Family α, (∀ S ∈ C, S.card = 3) ∧ (∀ T ∈ F, ∃ S ∈ C, S ⊆ T) ∧
+      C.card + 3 ≤ 3 * M.card + (weakRows F M).card :=
+  with_weak_row u m b
+
+/- C8 paper cost -/
+example (u : ∀ T ∈ F, T.card = 4) (m : Largest F M) :
+    ∃ C : Family α, (∀ S ∈ C, S.card = 3) ∧ (∀ T ∈ F, ∃ S ∈ C, S ⊆ T) ∧
+      C.card ≤ 3 * M.card + ((weakRows F M).card - 3) :=
+  three_weak_rows u m
+
+/- C9 equality threshold -/
+example (m : Data M F) (e : (poor M F).card ≤ 2) :
+    Optimal F (3 * M.card) ↔ BlockFamily F M.card :=
+  m.double_equality e
+
+/- C10 packing restriction -/
+example (u : ∀ T ∈ F, T.card = 4) (m : Largest F M) (q : (weakRows F M).card ≤ 3) :
+    ∃ C : Family α, (∀ S ∈ C, S.card = 3) ∧ (∀ T ∈ F, ∃ S ∈ C, S ⊆ T) ∧ C.card ≤ 3 * M.card :=
+  cover_at_most_three u m q
+
+/- C11 decomposition bound -/
+example (n : ℕ) (H : Family (Fin n)) (h : H.IsUniform 3)
+    (p : ∃ M, Largest (simplices H 3) M ∧ (weakRows (simplices H 3) M).card ≤ 3) :
+    ∃ D : Family (Fin n), H.IsCompleteHypergraphDecomposition 3 D ∧
+    D.card ≤ Hypergraph.cliqueExtremalNumber n 3 4 :=
+  erdos_719_three_weak n H h p
+
+/- C12 upstream restriction -/
+example : ∀ r : ℕ, 2 ≤ r → ∀ (n : ℕ) (H : Finset (Finset (Fin n))),
+    r = 3 → (∃ M, Largest (simplices H r) M ∧ (weakRows (simplices H r) M).card ≤ 3) →
+    H.IsUniform r → ∃ D : Finset (Finset (Fin n)),
+      H.IsCompleteHypergraphDecomposition r D ∧
+      D.card ≤ Hypergraph.cliqueExtremalNumber n r (r + 1) :=
+  erdos_719_three_restricted
