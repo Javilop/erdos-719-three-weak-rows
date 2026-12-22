@@ -19,6 +19,8 @@ Thus three times the packing size suffices when some maximum packing has at most
 
 The [formal proof](formal/DobTheorem.lean) gives Theorem 1 and the [application in rank three](formal/DobPaper.lean) by a different route. When $p$ is positive, it sharpens the cover bound to $3m+p-3$. For $p$ at most two it also characterizes equality at $3m$. The Lean proof uses no finite packing cutoff or SAT certificate.
 
+Section 13 also has a [direct Lean check of the five-for-four exchange](https://github.com/Javilop/erdos-719-cubic-reduction/blob/a3ad80d631d23c339ff805259d671dce561f860c/formal/README.md) and a [public kernel replay](https://github.com/Javilop/erdos-719-cubic-reduction/actions/runs/51202041143). Given the crossing data and the ownership conditions, `Crossing.Arrow.geometry` proves the ten intersection bounds and `Crossing.Arrow.twoCycles` constructs the larger packing. The argument producing these data is written in the paper. The separate formal proof of Theorem 1 above avoids that step.
+
 The [Lean guide](LEAN.md) describes the proof, the precise restriction of the official statement and the commands to check the build, axioms, twelve negative controls and fresh kernel replay. The article follows its original argument via the size-21 result cited above. Its local Python tests can be run separately.
 
 ```sh
