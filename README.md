@@ -27,6 +27,8 @@ The [Lean guide](LEAN.md) describes the proof, the precise restriction of the of
 python3 -B checks/verify.py
 ```
 
+The [verification guide](VERIFICATION-GUIDE-5deb3r.md) compares the Lean statement with Theorem 1 clause by clause and records two independent reproductions.
+
 All files other than the manifest are recorded in [SHA256SUMS](SHA256SUMS).
 
 ## Credits and licensing
